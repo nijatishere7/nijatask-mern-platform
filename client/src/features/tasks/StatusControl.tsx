@@ -46,7 +46,7 @@ export function StatusToggle({ options, value, type, onChange }: {
         return (
           <button key={s} type="button" aria-pressed={on} disabled={busy} onClick={() => pick(s)}
             // Visible box ~34px, 13px text; the touch target grows 6px up and down via ::after (the box itself does not grow)
-            className={`relative inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs pointer-coarse:text-[13px] pointer-coarse:leading-5 pointer-coarse:after:absolute pointer-coarse:after:inset-x-0 pointer-coarse:after:-inset-y-1.5 font-medium whitespace-nowrap transition-colors ${
+            className={`relative inline-flex items-center gap-1.5 px-2.5 max-[359px]:px-1.5 py-1 rounded-md text-xs pointer-coarse:text-[13px] pointer-coarse:leading-5 pointer-coarse:after:absolute pointer-coarse:after:inset-x-0 pointer-coarse:after:-inset-y-1.5 font-medium whitespace-nowrap transition-colors ${
               on ? 'bg-raised text-ink shadow-[0_1px_3px_rgb(0_0_0/0.12)]' : 'text-muted hover:text-ink cursor-pointer'
             }`}>
             <Icon className={`w-3.5 h-3.5 shrink-0 ${on ? ACTIVE_ICON[s] ?? '' : ''}`} aria-hidden />

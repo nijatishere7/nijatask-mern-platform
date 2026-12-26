@@ -44,11 +44,15 @@ export function AppLayout() {
   useEffect(() => {
     let last = window.scrollY;
     const onScroll = () => {
-      const y = window.scrollY;
+      // On iOS the page bounces past both ends: the way back is not the user scrolling
+      const y = Math.min(Math.max(window.scrollY, 0), document.documentElement.scrollHeight - window.innerHeight);
       if (Math.abs(y - last) < 8) return;
-      // If something in the header is open (notifications), do not hide it
-      setHeaderHidden(y > last && y > 120 && !document.querySelector('header')?.contains(document.activeElement));
+      const down = y > last;
       last = y;
+      // While typing, the browser scrolls the page to keep the field above the keyboard: the header stays as it is
+      if (y > 120 && document.activeElement?.matches('textarea, input[type="text"], input[type="search"]')) return;
+      // If something in the header is open (notifications), do not hide it
+      setHeaderHidden(down && y > 120 && !document.querySelector('header')?.contains(document.activeElement));
     };
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
@@ -72,14 +76,15 @@ export function AppLayout() {
 
   return (
     <div className="min-h-dvh bg-ground text-ink">
-      {user.isDemo && (
-        <div role="note" className="bg-primary-soft text-primary-ink border-b border-line text-xs sm:text-sm text-center px-3 py-1.5">
-          Demo account — shared with other visitors, data resets every 24 hours.
-        </div>
-      )}
-      <header className={`safe-top bg-surface border-b border-line sticky top-0 z-10 max-sm:transition-transform max-sm:duration-200 motion-reduce:transition-none ${
+      <header className={`${user.isDemo ? '' : 'safe-top'} bg-surface border-b border-line sticky top-0 z-10 max-sm:transition-transform max-sm:duration-200 motion-reduce:transition-none ${
         headerHidden ? 'max-sm:-translate-y-full' : ''
       }`}>
+        {/* Inside the sticky header, so it never slides under the phone's status bar */}
+        {user.isDemo && (
+          <div role="note" className="demo-bar bg-primary-soft text-primary-ink border-b border-line text-xs sm:text-sm text-center text-balance px-3 pb-1.5">
+            Demo account — shared with other visitors, data resets every 24 hours.
+          </div>
+        )}
         {/* Phone: row 1 is logo + bell, row 2 is the menu; on wide screens everything is on one row */}
         <div className="safe-x max-w-6xl mx-auto py-2.5 flex flex-wrap items-center gap-x-5 gap-y-2">
             <NavLink to={PATHS.home} aria-label="Nijatask, home" className="rounded order-1">

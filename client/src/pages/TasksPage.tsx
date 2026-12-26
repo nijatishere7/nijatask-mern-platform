@@ -265,7 +265,8 @@ export function TasksPage() {
       </button>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
-        <section className="order-1 lg:order-2 lg:col-span-2 space-y-4" aria-labelledby="task-list-title">
+        {/* While searching the list keeps at least a screen of height: with few results the page would shrink and the field would jump down */}
+        <section className={`order-1 lg:order-2 lg:col-span-2 space-y-4 ${needle ? 'min-h-[calc(100lvh+6rem)]' : ''}`} aria-labelledby="task-list-title">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <h2 ref={listTitle} id="task-list-title" tabIndex={-1} className="text-lg font-semibold">Tasks</h2>
             {/* Equal columns on phones: same width as the search field and does not break at 320px */}

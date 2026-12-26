@@ -1,7 +1,8 @@
 // Shared Tailwind classes (colours come from the tokens in index.css)
 export const panelClass = 'bg-surface border border-line rounded-xl';
+/** 16px on touch screens: iOS zooms the page in when a smaller field is tapped */
 export const inputClass =
-  'w-full min-w-0 px-3 py-2.5 rounded-lg bg-surface border border-line-strong text-sm text-ink placeholder:text-muted focus:border-primary-ink transition-colors pointer-coarse:min-h-11';
+  'w-full min-w-0 px-3 py-2.5 rounded-lg bg-surface border border-line-strong text-sm pointer-coarse:text-base text-ink placeholder:text-muted focus:border-primary-ink transition-colors pointer-coarse:min-h-11';
 /** Several lines: at least two rows high, grows with the text (older browsers keep the two rows) */
 export const textareaClass = `${inputClass} field-sizing-content min-h-16!`;
 export const labelClass = 'block text-sm font-medium text-ink mb-1.5';

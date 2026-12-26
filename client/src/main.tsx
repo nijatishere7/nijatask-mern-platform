@@ -8,17 +8,9 @@ import { FeedbackProvider } from './context/FeedbackContext';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { listenForErrors } from './services/errorReport';
 import { catchInstallPrompt } from './features/install/useInstallPrompt';
-import { isIos } from './utils/platform';
 
 if (import.meta.env.PROD) listenForErrors();
 catchInstallPrompt();
-
-// iOS zooms the page when a field smaller than 16px is focused. maximum-scale prevents that; iOS still allows pinch zoom.
-// iOS only: on Android maximum-scale disables pinch zoom, so we leave it alone.
-if (isIos()) {
-  const viewport = document.querySelector<HTMLMetaElement>('meta[name="viewport"]');
-  if (viewport && !viewport.content.includes('maximum-scale')) viewport.content += ', maximum-scale=1';
-}
 
 // Production only: so the cache does not serve stale code on the dev server
 if (import.meta.env.PROD && 'serviceWorker' in navigator) {
@@ -30,7 +22,8 @@ if (import.meta.env.PROD && 'serviceWorker' in navigator) {
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <ErrorBoundary>
-      <BrowserRouter>
+      {/* The search field takes its value from the URL. In a transition (the default) React puts the old text back first, and the cursor jumps to the end */}
+      <BrowserRouter useTransitions={false}>
         <FeedbackProvider>
           <AuthProvider>
             <App />

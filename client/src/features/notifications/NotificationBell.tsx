@@ -177,7 +177,7 @@ export function NotificationBell() {
           {data.items.length === 0 ? (
             <p className="px-4 py-8 text-center text-sm text-muted">No notifications yet</p>
           ) : (
-            <ul className="max-h-[min(28rem,calc(100dvh-11rem))] overflow-y-auto overscroll-contain divide-y divide-divider">
+            <ul className="max-h-[min(28rem,calc(100dvh-11rem-var(--demo-bar)))] overflow-y-auto overscroll-contain divide-y divide-divider">
               {data.items.map((n) => {
                 const { Icon, tone } = ICON[n.type] ?? FALLBACK_ICON;
                 return (
