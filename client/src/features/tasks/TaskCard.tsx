@@ -123,8 +123,9 @@ export function TaskCard({ task, user, now, onChanged, highlighted, mentees = []
         />
       ) : (
         <>
-          <div className="flex flex-wrap items-start justify-between gap-3">
-            <div className="space-y-1 min-w-0 flex-1 basis-64">
+          {/* Phone: type and icons on the first row, then the title, then the status. From sm: title on the left, status and icons on the right */}
+          <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 sm:flex sm:flex-wrap sm:items-start sm:justify-between sm:gap-3">
+            <div className="max-sm:contents space-y-1 min-w-0 flex-1 basis-64">
               <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
                 <TypeBadge type={task.type} />
                 {user.role === 'mentor' && assignee && <span className="text-xs text-muted">→ {assignee.fullName}</span>}
@@ -134,30 +135,34 @@ export function TaskCard({ task, user, now, onChanged, highlighted, mentees = []
               </div>
               <h3
                 id={`task-title-${task._id}`}
-                className={`font-semibold text-base break-words ${status === 'done' && isPersonal ? 'line-through text-muted' : ''}`}
+                className={`max-sm:col-span-2 max-sm:mt-1 font-semibold text-base break-words ${status === 'done' && isPersonal ? 'line-through text-muted' : ''}`}
               >
                 {task.title}
               </h3>
             </div>
 
-            <div className="flex flex-wrap items-center gap-1.5 max-w-full">
-              {selectable ? (
-                <StatusToggle options={selectable} value={status} type={task.type} onChange={changeStatus} />
-              ) : user.role === 'mentor' ? (
-                <span className="flex flex-wrap items-center gap-1.5 text-sm">
-                  <span className="nums px-2.5 py-1 rounded-lg border border-line bg-surface-2 text-muted">
-                    {assignees.length === 0 ? 'No mentees' : `${approvedCount}/${assignees.length} approved`}
-                  </span>
-                  {awaitingCount > 0 && (
-                    <span className={`nums px-2.5 py-1 rounded-lg border font-medium ${STATUS_CLASS.submitted}`}>{awaitingCount} in review</span>
+            <div className="max-sm:contents flex flex-wrap items-center gap-1.5 max-w-full">
+              {!panelShowsStatus && (
+                <div className="max-sm:col-span-2 max-sm:mt-2.5">
+                  {selectable ? (
+                    <StatusToggle options={selectable} value={status} type={task.type} onChange={changeStatus} />
+                  ) : user.role === 'mentor' ? (
+                    <span className="flex flex-wrap items-center gap-1.5 text-sm">
+                      <span className="nums px-2.5 py-1 rounded-lg border border-line bg-surface-2 text-muted">
+                        {assignees.length === 0 ? 'No mentees' : `${approvedCount}/${assignees.length} approved`}
+                      </span>
+                      {awaitingCount > 0 && (
+                        <span className={`nums px-2.5 py-1 rounded-lg border font-medium ${STATUS_CLASS.submitted}`}>{awaitingCount} in review</span>
+                      )}
+                    </span>
+                  ) : (
+                    <StatusBadge status={status} type={task.type} />
                   )}
-                </span>
-              ) : panelShowsStatus ? null : (
-                <StatusBadge status={status} type={task.type} />
+                </div>
               )}
 
               {canManage(task, user) && (
-                <>
+                <div className="flex items-center gap-1.5 max-sm:gap-0.5 max-sm:col-start-2 max-sm:row-start-1 max-sm:-my-2 max-sm:-mr-2">
                   {onDuplicate && (
                     <button type="button" onClick={() => onDuplicate(task)} title="Duplicate" aria-label={`Duplicate task "${task.title}"`}
                       className={iconButtonClass}>
@@ -172,7 +177,7 @@ export function TaskCard({ task, user, now, onChanged, highlighted, mentees = []
                     className={`${iconButtonClass} hover:text-danger-ink hover:bg-danger-soft`}>
                     <Trash2 className="w-4 h-4" />
                   </button>
-                </>
+                </div>
               )}
             </div>
           </div>

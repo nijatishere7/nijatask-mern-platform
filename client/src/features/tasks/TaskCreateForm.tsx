@@ -184,7 +184,7 @@ export function TaskCreateForm({ user, draft, mentees, onCreated }: Props) {
             <div className="flex flex-wrap items-center gap-x-2 gap-y-1 pl-6 text-sm">
               <label htmlFor="task-weeks" className="whitespace-nowrap text-muted">Number of weeks:</label>
               <select id="task-weeks" value={weeks} onChange={(e) => setWeeks(Number(e.target.value))}
-                className="rounded-lg border border-line-strong bg-surface px-2 py-1.5 text-sm">
+                className="rounded-lg border border-line-strong bg-surface px-2 py-1.5 text-sm pointer-coarse:text-base">
                 {WEEK_OPTIONS.map((w) => (
                   <option key={w} value={w}>{w}</option>
                 ))}

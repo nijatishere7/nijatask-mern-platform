@@ -164,8 +164,8 @@ export function MentorPanel({ onMembersChanged }: { onMembersChanged: () => void
 
       {!user.isDemo && (
         <div className="flex flex-wrap items-center justify-between gap-3 border-t border-divider pt-4">
-          <p className={hintClass}>
-            {user.inviteCode ? 'If you no longer need the group, you can close it.' : 'Close the group again to finish.'}
+          <p className={`${hintClass} text-balance`}>
+            {user.inviteCode ? 'No longer need this group? Close it.' : 'Close the group again to finish.'}
           </p>
           <button type="button" disabled={closing} onClick={closeGroup} className={`max-sm:w-full ${smallSecondaryButtonClass}`}>
             {closing ? 'Please wait...' : 'Close group'}

@@ -60,13 +60,13 @@ export function CommentThread({ taskId, menteeId, menteeName, viewer, comments, 
     // Takes its own row when open so the text field spans the card
     <div className={open ? 'w-full' : undefined}>
       <button type="button" onClick={toggle} aria-expanded={open} aria-controls={id}
-        className={`relative inline-flex items-center gap-1.5 rounded text-sm transition-colors ${tapAreaClass} ${
-          unread > 0 && !open ? 'pr-5 text-ink font-medium' : 'text-muted hover:text-ink'
+        className={`inline-flex items-center gap-1.5 rounded text-sm transition-colors ${tapAreaClass} ${
+          unread > 0 && !open ? 'text-ink font-medium' : 'text-muted hover:text-ink'
         }`}>
         <MessageSquare className="w-4 h-4" aria-hidden />
         Comments <span className="nums">({comments.length})</span>
         {unread > 0 && !open && (
-          <span className="nums absolute -top-2 -right-1.5 min-w-4 h-4 px-1 rounded-full bg-accent text-on-accent text-[11px] font-semibold leading-4 text-center ring-2 ring-surface">
+          <span className="nums min-w-4 h-4 px-1 rounded-full bg-accent text-on-accent text-[11px] font-semibold leading-4 text-center">
             {unread > 9 ? '9+' : unread}
             <span className="sr-only"> new comment</span>
           </span>

@@ -70,7 +70,8 @@ export function ReviewRow({ task, assignee: a, run }: Props) {
         )
       )}
 
-      <div className="flex flex-wrap gap-x-5 gap-y-2">
+      {/* pt-1: the taller touch areas of these two stay clear of the buttons above */}
+      <div className="flex flex-wrap gap-x-5 gap-y-2 pt-1">
         <ProgressHistory history={a.history} />
         <CommentThread taskId={task._id} menteeId={a.mentee._id} menteeName={a.mentee.fullName} viewer="mentor"
           comments={a.comments ?? []} seenAt={a.mentorSeenAt} run={run} />

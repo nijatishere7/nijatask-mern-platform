@@ -68,20 +68,28 @@
   html {
     -webkit-text-size-adjust: 100%;
     text-size-adjust: 100%;
+    /* Height of the demo bar inside the header; 0 for everyone else */
+    --demo-bar: 0rem;
     /* A focused field or #anchor must not end up under the sticky header (on phones the header is 2 lines) */
-    scroll-padding-top: calc(7rem + env(safe-area-inset-top));
+    scroll-padding-top: calc(7rem + var(--demo-bar) + env(safe-area-inset-top));
     scroll-padding-bottom: calc(1rem + env(safe-area-inset-bottom));
-    /* Pages paint bg-ground themselves; the html colour only shows in the overscroll area: keep it the same as the header so no gap is noticeable */
-    background: var(--c-surface);
+    /* Shows wherever the page does not reach: the rubber-band area and behind the browser bars on iOS. Same grey as the pages, so there is no visible gap */
+    background: var(--c-ground);
     color: var(--c-ink);
     -webkit-font-smoothing: antialiased;
     accent-color: var(--c-primary);
     caret-color: var(--c-primary-ink);
   }
-  /* No rubber-band stretching up/down on phones: no empty strip above the sticky header (iOS 16+, Android) */
+  html:has(.demo-bar) {
+    --demo-bar: 2.875rem;
+  }
+  /* Safari takes the colour of its bars from the body */
+  body {
+    background: var(--c-ground);
+  }
+  /* No overscroll-behavior here: without the native bounce, scrolling feels stiff on iOS */
   html,
   body {
-    overscroll-behavior-y: none;
     /* An element wider than the screen must not scroll the page sideways; clip (not hidden) does not break the sticky header */
     overflow-x: clip;
     max-width: 100%;
@@ -117,10 +125,12 @@
   }
 }
 
-/* iOS zooming in when a field is tapped is disabled in main.tsx, so fields stay the same size (14px) as the surrounding text */
 @media (min-width: 640px) {
   html {
-    scroll-padding-top: calc(4.5rem + env(safe-area-inset-top));
+    scroll-padding-top: calc(4.5rem + var(--demo-bar) + env(safe-area-inset-top));
+  }
+  html:has(.demo-bar) {
+    --demo-bar: 2.125rem;
   }
 }
 /* Easy to tap with a finger: checkboxes are larger on touch screens */
@@ -139,6 +149,10 @@
 }
 .safe-top {
   padding-top: env(safe-area-inset-top);
+}
+/* The demo bar is the top of the header, so its colour also fills the area behind the status bar */
+.demo-bar {
+  padding-top: calc(0.375rem + env(safe-area-inset-top));
 }
 .safe-bottom {
   padding-bottom: max(1.5rem, env(safe-area-inset-bottom));
