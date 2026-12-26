@@ -23,9 +23,10 @@ npm-debug.log*
 Thumbs.db
 *.swp
 
-# Local tool folders (Claude Code, Impeccable): kept out of git
+# Local tool folders (Claude Code, Impeccable, playwright-cli): kept out of git
 .claude/
 .impeccable/
+.playwright-cli/
 
 # Database backups (they contain user data)
 backups/
